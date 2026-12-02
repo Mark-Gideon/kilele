@@ -1,0 +1,37 @@
+/*
+ * KILELE THEME FILE
+ * ------------------------------------------------------------
+ * Every colour, font and radius on the site comes from here.
+ * When the designer finalises the brand, change ONLY these values.
+ * Colours are written as space-separated RGB so Tailwind can add
+ * opacity (e.g. bg-primary/20).
+ */
+
+:root {
+  /* Core brand (placeholder concept palette) */
+  --color-primary: 31 77 58;        /* Forest  #1F4D3A */
+  --color-primary-dark: 18 36 28;   /* Deep ink #12241C */
+  --color-secondary: 111 163 127;   /* Sage    #6FA37F */
+  --color-accent: 224 164 58;       /* Sun gold #E0A43A */
+  --color-cream: 247 244 236;       /* Cream   #F7F4EC */
+  --color-sand: 233 227 212;        /* Sand    #E9E3D4 */
+  --color-ink: 18 36 28;            /* Body text */
+  --color-muted: 92 107 99;         /* Quiet text #5C6B63 */
+
+  /* Division accents */
+  --color-farms: 31 77 58;          /* Kilele Farms  */
+  --color-gardens: 140 59 30;       /* Kilele Gardens #8C3B1E */
+  --color-systems: 23 38 61;        /* Kilele Systems #17263D */
+
+  /* Feedback */
+  --color-success: 34 128 74;
+  --color-danger: 180 35 24;
+
+  /* Typography (loaded in src/app/layout.tsx via next/font) */
+  --font-heading: var(--font-sora), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Shape */
+  --radius-card: 1.25rem;
+  --radius-button: 0.75rem;
+}
