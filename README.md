@@ -1,6 +1,6 @@
 # Kilele Group website
 
-The combined site for **Kilele Farms Market** (goat meat shop), **Kilele Gardens** (upcoming choma lounge) and **Kilele Systems** (websites & systems).
+The combined site for **Kilele Farms Market** (goat meat shop), **Kilele Chill Spot** (upcoming choma lounge), **Kilele Wines** (coming soon) and **Kilele Digital Solutions** (websites, web apps & systems).
 Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Supabase, with M-Pesa Daraja STK Push and WhatsApp ordering.
 
 > Status: first version (draft content, sample data, placeholder illustrations). See "Before launch" below.
@@ -28,7 +28,11 @@ It runs **without** Supabase or M-Pesa keys: orders, club sign-ups and drinks ac
 | Journal posts | `src/data/posts.ts` |
 | Systems packages & portfolio | `src/data/systems.ts` |
 | Logo (concept) | `src/components/Logo.tsx` |
-| Placeholder artwork → real photos | `src/components/Art.tsx` (swap for `next/image`) |
+| Product photos & videos (per product) | `media` map at the bottom of `src/data/products.ts` |
+| Butchery price list | `src/data/priceList.ts` |
+| Digital Solutions client case studies | `clientProjects` in `src/data/systems.ts` |
+| Photos | `public/images/` (`market/`, `farm/`, `price-list/`, `wines/`, `digital-solutions/<client>/`) |
+| Videos (silent, looping) | `public/videos/` — each has a `-poster.webp` still |
 
 ## Features
 
@@ -38,7 +42,11 @@ It runs **without** Supabase or M-Pesa keys: orders, club sign-ups and drinks ac
 - **Order tracking** page
 - **Mbuzi Club** waitlist with neighbourhood + referral code + first-order discount (verified server-side when Supabase is on)
 - **Drinks (restricted)**: separate section behind phone + PIN sign-in and age verification (staff approval in production), orders flagged for rider ID check. Off unless `NEXT_PUBLIC_DRINKS_ENABLED=true`
-- **Gardens** teaser with invite list, **Systems** packages and quote form, **Journal**, About, Contact, draft policies
+- **Chill Spot** teaser with invite list (`/chill-spot`; old `/gardens` redirects) — photos to come
+- **Kilele Wines** placeholder page with banner (`/wines`) — to be developed
+- **Digital Solutions** (`/digital-solutions`; old `/systems` redirects): client case studies with screenshot galleries (Dencast Global, Dennis Machio, plantED, Timsales), systems section (images coming soon), packages, process and quote form
+- Butchery **price list** with photos on the Market page; looping product videos (choma box, does, tumbukiza)
+- **Journal**, About, Contact, draft policies
 - Local SEO pages: `/areas/ruaka`, `/areas/kiambu-road`, `/areas/utawala`; sitemap, robots, structured data
 - `/table/[number]` placeholder for Phase 3 QR table ordering
 
@@ -66,7 +74,8 @@ It runs **without** Supabase or M-Pesa keys: orders, club sign-ups and drinks ac
 
 - [ ] Real phone/WhatsApp, emails and hours in `src/config/site.ts`
 - [ ] Real prices, products and delivery fees
-- [ ] Real photos (replace `<Art>` placeholders)
+- [ ] Replace downloaded/stock photos and videos with your own (or licensed) ones — see note below
+- [ ] Chill Spot photos; Systems screenshots on Digital Solutions
 - [ ] Designer's palette and final logo (`theme.css`, `Logo.tsx`)
 - [ ] Replace sample batch data with the admin / `batches` table (next phase)
 - [ ] Policies reviewed by an advocate; licence details in the footer
@@ -76,3 +85,9 @@ It runs **without** Supabase or M-Pesa keys: orders, club sign-ups and drinks ac
 ## Next phase
 
 Admin dashboard (create drops and batches, confirm weights, dispatch orders, export the club list, sales by neighbourhood), Share a Goat group payments, WhatsApp Business API notifications, Gardens bookings and QR table ordering.
+
+## Adding a photo or video
+
+1. Save it as WebP (photos) or MP4 H.264 without sound (videos) in `public/images/...` or `public/videos/`.
+2. Reference it by path, e.g. `/images/market/choma1.webp`, in the data files above.
+Videos autoplay muted and loop; visitors who prefer reduced motion see the poster with a play button.
