@@ -53,14 +53,28 @@ export type Product = {
   /** Enquiry-only items (e.g. breeding stock) skip the cart. */
   enquiryOnly?: boolean;
   serves?: string;
+  /** Photos in /public (first one is the main image). */
+  images?: string[];
+  /** Looping product video (vertical clip) with poster frame. */
+  video?: Video;
 };
 
-export const categories: { id: CategoryId; name: string; blurb: string; art: Art }[] = [
-  { id: "fresh-cuts", name: "Fresh Cuts & Ready-to-Grill", blurb: "Choma ribs, leg, tumbukiza cubes and mince — raw, marinated or pre-roasted.", art: "ribs" },
-  { id: "whole-goat", name: "Whole Galla Mbuzi", blurb: "For ruracio, birthdays, corporate events — or share one with neighbours.", art: "goat" },
-  { id: "combos", name: "Choma Combos", blurb: "Ready-made boxes sized by headcount, with ugali flour, kachumbari and soft drinks.", art: "box" },
-  { id: "breeding", name: "Breeding Stock", blurb: "Galla and Galla × Boer does and bucks for fellow farmers.", art: "breeding" },
-  { id: "extras", name: "Sides & Extras", blurb: "Kachumbari, choma spice, charcoal and soft drinks.", art: "kachumbari" },
+export type Video = { src: string; poster: string; label: string };
+
+/** Videos live in /public/videos — names match where they're used. */
+export const videos = {
+  chomaBox: { src: "/videos/choma-box.mp4", poster: "/videos/choma-box-poster.webp", label: "Nyama choma roasting over charcoal" },
+  does: { src: "/videos/does.mp4", poster: "/videos/does-poster.webp", label: "Galla does on the farm" },
+  does2: { src: "/videos/does2.mp4", poster: "/videos/does2-poster.webp", label: "A young Galla doe" },
+  tumbukiza: { src: "/videos/tumbukiza.mp4", poster: "/videos/tumbukiza-poster.webp", label: "Goat tumbukiza stew being served" },
+} satisfies Record<string, Video>;
+
+export const categories: { id: CategoryId; name: string; blurb: string; art: Art; image: string }[] = [
+  { id: "fresh-cuts", name: "Fresh Cuts & Ready-to-Grill", blurb: "Choma ribs, leg, tumbukiza cubes and mince — raw, marinated or pre-roasted.", art: "ribs", image: "/images/market/goat-limb.webp" },
+  { id: "whole-goat", name: "Whole Galla Mbuzi", blurb: "For ruracio, birthdays, corporate events — or share one with neighbours.", art: "goat", image: "/images/farm/galla-goats.webp" },
+  { id: "combos", name: "Choma Combos", blurb: "Ready-made boxes sized by headcount, with ugali flour, kachumbari and soft drinks.", art: "box", image: "/images/market/choma4.webp" },
+  { id: "breeding", name: "Breeding Stock", blurb: "Galla and Galla × Boer does and bucks for fellow farmers.", art: "breeding", image: "/images/farm/buck2.webp" },
+  { id: "extras", name: "Sides & Extras", blurb: "Kachumbari, choma spice, charcoal and soft drinks.", art: "kachumbari", image: "/images/market/kachumbari.webp" },
 ];
 
 const standardPreps: Preparation[] = [
@@ -273,6 +287,25 @@ export const products: Product[] = [
     upsell: true,
   },
 ];
+
+/** Photos and videos for each product (file names match the product). */
+const media: Record<string, Pick<Product, "images" | "video">> = {
+  "choma-ribs-and-leg": { images: ["/images/market/choma1.webp", "/images/market/choma2.webp", "/images/market/choma3.webp", "/images/market/goat-limb.webp"], video: videos.chomaBox },
+  "tumbukiza-wet-fry-cubes": { images: ["/images/market/tumbukiza1.webp", "/images/market/tumbukiza.webp"], video: videos.tumbukiza },
+  "minced-mbuzi": { images: ["/images/market/mincedmeat2.webp", "/images/market/mincedmeat.webp", "/images/market/mincedmeat1.webp"] },
+  "mutura-and-soup-pack": { images: ["/images/market/mutura1.webp", "/images/market/mutura.webp"] },
+  "whole-galla-mbuzi": { images: ["/images/price-list/whole-goat.webp", "/images/farm/galla-goats.webp", "/images/market/goat-limb.webp"] },
+  "weekend-box-for-6": { images: ["/images/market/choma4.webp", "/images/market/kachumbari.webp"], video: videos.chomaBox },
+  "family-feast-for-10": { images: ["/images/market/choma3.webp", "/images/market/kachumbari1.webp"], video: videos.chomaBox },
+  "office-party-for-20": { images: ["/images/market/choma2.webp", "/images/market/soft-drink.webp"], video: videos.chomaBox },
+  "galla-breeding-does": { images: ["/images/farm/does.webp", "/images/farm/img2.webp", "/images/farm/affordable.webp", "/images/farm/kid.webp"], video: videos.does },
+  "galla-boer-bucks": { images: ["/images/farm/buck2.webp", "/images/farm/buck.webp", "/images/farm/buck1.webp", "/images/farm/goat-breed.webp"], video: videos.does2 },
+  "kachumbari-pack": { images: ["/images/market/kachumbari.webp", "/images/market/kachumbari1.webp"] },
+  "choma-spice": { images: ["/images/market/choma-spices.webp"] },
+  "charcoal-5kg": { images: ["/images/market/charcoal.webp"] },
+  "soft-drinks-6": { images: ["/images/market/soft-drink.webp"] },
+};
+for (const p of products) Object.assign(p, media[p.slug] ?? {});
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const byCategory = (id: CategoryId) => products.filter((p) => p.category === id);

@@ -5,7 +5,7 @@ import { publishedPosts } from "@/data/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const pages = ["", "/market", "/market/planner", "/gardens", "/systems", "/journal", "/club", "/about", "/contact", "/policies/delivery", "/policies/privacy", "/policies/terms", "/areas/ruaka", "/areas/kiambu-road", "/areas/utawala"];
+  const pages = ["", "/market", "/market/planner", "/chill-spot", "/wines", "/digital-solutions", "/journal", "/club", "/about", "/contact", "/policies/delivery", "/policies/privacy", "/policies/terms", "/areas/ruaka", "/areas/kiambu-road", "/areas/utawala"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 })),
     ...categories.map((c) => ({ url: `${base}/market/category/${c.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),

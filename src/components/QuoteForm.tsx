@@ -12,7 +12,7 @@ export function QuoteForm({ division = "systems" }: { division?: "systems" | "ma
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     setState("sending");
-    const text = `Hello Kilele${division === "systems" ? " Systems" : ""}! I'm ${f.name}${f.business ? ` from ${f.business}` : ""}. ${f.project ? `Project: ${f.project}. ` : ""}${f.message}`;
+    const text = `Hello Kilele${division === "systems" ? " Digital Solutions" : ""}! I'm ${f.name}${f.business ? ` from ${f.business}` : ""}. ${f.project ? `Project: ${f.project}. ` : ""}${f.message}`;
     setWa(waLink(text));
     const res = await fetch("/api/enquiries", {
       method: "POST",
@@ -51,10 +51,12 @@ export function QuoteForm({ division = "systems" }: { division?: "systems" | "ma
           <div>
             <label htmlFor="q-project" className="label">Project type</label>
             <select id="q-project" name="project" className="input">
-              <option>Starter Website</option>
-              <option>Business Website</option>
-              <option>Business System</option>
-              <option>Care Plan</option>
+              <option>Website</option>
+              <option>Web application</option>
+              <option>Business system</option>
+              <option>Client portal</option>
+              <option>Custom software</option>
+              <option>Care Plan (maintenance)</option>
               <option>Not sure yet</option>
             </select>
           </div>

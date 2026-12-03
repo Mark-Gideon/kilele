@@ -5,11 +5,11 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
   title: "About Kilele Group",
-  description: "Kilele means 'peak' in Swahili. Kilele Group runs Kilele Farms, Kilele Gardens and Kilele Systems.",
+  description: "Kilele means 'peak' in Swahili. Kilele Group runs Kilele Farms, Kilele Chill Spot, Kilele Wines and Kilele Digital Solutions.",
 };
 
 const values = [
-  { title: "Quality", text: "We aim for the peak — in a cut of meat, an afternoon at the Gardens or a line of code." },
+  { title: "Quality", text: "We aim for the peak — in a cut of meat, an afternoon at the Chill Spot or a line of code." },
   { title: "Honesty", text: "Traceable meat, clear prices and weights confirmed after cutting." },
   { title: "Community", text: "We build in the open and grow with our neighbours, customers and farmers." },
   { title: "Growth", text: "Each Kilele business helps the others grow — and helps our customers grow too." },
@@ -34,8 +34,8 @@ export default function AboutPage() {
           <SectionHeading eyebrow="One group" title="Three businesses that help each other" />
           <div className="grid gap-6 md:grid-cols-3">
             <Link href="/market" className="card p-6"><h3 className="text-xl font-bold">Kilele Farms</h3><p className="mt-2 text-muted">Galla goats raised in Kitui County and sold fresh through the Kilele Farms Market.</p></Link>
-            <Link href="/gardens" className="card p-6"><h3 className="text-xl font-bold text-gardens">Kilele Gardens</h3><p className="mt-2 text-muted">Our upcoming choma lounge and park &amp; chill spot, serving meat from our own farm.</p></Link>
-            <Link href="/systems" className="card p-6"><h3 className="text-xl font-bold text-systems">Kilele Systems</h3><p className="mt-2 text-muted">Websites and business systems — including the one you&apos;re using now.</p></Link>
+            <Link href="/chill-spot" className="card p-6"><h3 className="text-xl font-bold text-gardens">Kilele Chill Spot</h3><p className="mt-2 text-muted">Our upcoming choma lounge and park &amp; chill spot, serving meat from our own farm.</p></Link>
+            <Link href="/digital-solutions" className="card p-6"><h3 className="text-xl font-bold text-systems">Kilele Digital Solutions</h3><p className="mt-2 text-muted">Websites and business systems — including the one you&apos;re using now.</p></Link>
           </div>
         </div>
       </section>

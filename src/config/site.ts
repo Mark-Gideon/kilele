@@ -17,17 +17,16 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kilelegroup.co.ke",
   tagline: "Reaching the peak in technology, farming and leisure.",
   description:
-    "Kilele Group: authentic Kitui Galla mbuzi delivered fresh across Nairobi, the upcoming Kilele Gardens choma lounge, and websites and business systems by Kilele Systems.",
+    "Kilele Group: authentic Kitui Galla mbuzi delivered fresh across Nairobi, the upcoming Kilele Chill Spot, Kilele Wines, and websites and business systems by Kilele Digital Solutions.",
 
-  // TODO before launch: real numbers and emails
-  phone: "+254 700 000 000",
-  phoneHref: "tel:+254700000000",
-  whatsapp: "254700000000", // international format, no +
+  phone: "+254 741 124 179",
+  phoneHref: "tel:+254741124179",
+  whatsapp: "254741124179", // international format, no +
   email: "hello@kilelegroup.co.ke",
   emails: {
     market: "orders@kilelegroup.co.ke",
-    gardens: "gardens@kilelegroup.co.ke",
-    systems: "systems@kilelegroup.co.ke",
+    chillSpot: "chillspot@kilelegroup.co.ke",
+    digital: "digital@kilelegroup.co.ke",
   },
 
   hours: "Mon–Sat 8:00am – 7:00pm · Sun 10:00am – 4:00pm",
@@ -58,7 +57,7 @@ export const features = {
    */
   drinksEnabled: process.env.NEXT_PUBLIC_DRINKS_ENABLED === "true",
 
-  /** Kilele Gardens is open to the public (menu, bookings). */
+  /** Kilele Chill Spot is open to the public (menu, bookings). */
   gardensOpen: false,
 
   /** QR table ordering at the lounge (/table/[number]). Phase 3. */

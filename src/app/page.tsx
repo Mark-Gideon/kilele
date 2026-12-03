@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Art } from "@/components/Art";
+import { LoopVideo, Photo } from "@/components/Media";
 import { DropStrip } from "@/components/DropStrip";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ClubSignup } from "@/components/ClubSignup";
 import { TraceCard } from "@/components/TraceCard";
-import { categories, products } from "@/data/products";
+import { categories, products, videos } from "@/data/products";
 import { publishedPosts } from "@/data/posts";
 import { clubOffer, orderRules, zones } from "@/config/site";
 import { kes } from "@/lib/format";
@@ -13,10 +14,10 @@ import { kes } from "@/lib/format";
 export const revalidate = 3600; // refresh drop data hourly
 
 const journey = [
-  { title: "Raised in Kitui", text: "Galla and Galla × Boer goats browsing natural bush on our farm.", art: "farm" as const },
-  { title: "Vet-checked", text: "Every batch is checked by a registered vet before slaughter.", art: "goat" as const },
-  { title: "Slaughtered & cut", text: "At a licensed slaughterhouse, then cut to your order.", art: "ribs" as const },
-  { title: "Delivered Saturday", text: "In insulated boxes to your door, in your chosen slot.", art: "box" as const },
+  { title: "Raised in Kitui", text: "Galla and Galla × Boer goats browsing natural bush on our farm.", image: "/images/farm/galla-goats.webp", alt: "Galla goats on the farm" },
+  { title: "Vet-checked", text: "Every batch is checked by a registered vet before slaughter.", image: "/images/farm/goat-breed.webp", alt: "A healthy young Galla goat" },
+  { title: "Slaughtered & cut", text: "At a licensed slaughterhouse, then cut to your order.", image: "/images/market/goat-limb.webp", alt: "Fresh goat ribs" },
+  { title: "Delivered Saturday", text: "In insulated boxes to your door, in your chosen slot.", image: "/images/market/choma4.webp", alt: "Sliced nyama choma ready to serve" },
 ];
 
 export default function HomePage() {
@@ -44,8 +45,8 @@ export default function HomePage() {
             </div>
             <p className="mt-4 text-sm text-cream/60">{orderRules.cutoffText}.</p>
           </div>
-          <div className="relative">
-            <Art kind="fire" label="Charcoal fire illustration (photo or video to come)" className="aspect-[5/4]" />
+          <div className="relative mx-auto w-full max-w-sm md:max-w-md">
+            <LoopVideo video={videos.chomaBox} className="aspect-[4/5]" />
             <div className="absolute -bottom-6 -left-4 hidden w-64 md:block">
               <div className="card p-4 text-ink shadow-xl">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted">Every order is traceable</p>
@@ -65,7 +66,7 @@ export default function HomePage() {
           {categories.slice(0, 4).map((c) => (
             <li key={c.id}>
               <Link href={`/market/category/${c.id}`} className="card group block overflow-hidden">
-                <Art kind={c.art} label="" className="aspect-[16/10]" rounded="rounded-none" />
+                <Photo src={c.image} alt="" className="aspect-[16/10]" rounded="rounded-none" sizes="(min-width: 768px) 25vw, 50vw" />
                 <span className="block px-4 py-3 font-heading font-semibold text-primary group-hover:underline">{c.name}</span>
               </Link>
             </li>
@@ -93,7 +94,7 @@ export default function HomePage() {
           <ol className="grid gap-6 md:grid-cols-4">
             {journey.map((s, i) => (
               <li key={s.title} className="card overflow-hidden">
-                <Art kind={s.art} label="" className="aspect-[16/9]" rounded="rounded-none" />
+                <Photo src={s.image} alt={s.alt} className="aspect-[16/9]" rounded="rounded-none" sizes="(min-width: 768px) 25vw, 100vw" />
                 <div className="p-5">
                   <p className="text-sm font-semibold text-accent">Step {i + 1}</p>
                   <h3 className="mt-1 text-lg font-bold">{s.title}</h3>
@@ -123,7 +124,7 @@ export default function HomePage() {
             <p className="mt-3 text-cream/80">Tell us how many guests and how hungry they are. We&apos;ll recommend the kilos, cuts and sides — and build the order for you.</p>
             <Link href="/market/planner" className="btn-primary mt-6">Plan my choma</Link>
           </div>
-          <Art kind="ribs" label="" className="aspect-[4/3]" />
+          <Photo src="/images/market/choma1.webp" alt="Goat ribs roasting on a charcoal grill" className="aspect-[4/3]" />
         </div>
       </section>
 
@@ -131,17 +132,22 @@ export default function HomePage() {
       <section className="bg-primary-dark py-16 text-cream">
         <div className="container">
           <div className="mb-8 max-w-2xl">
-            <p className="eyebrow mb-2">One group, three businesses</p>
+            <p className="eyebrow mb-2">One group, many businesses</p>
             <h2 className="text-3xl font-bold text-cream md:text-4xl">Kilele means &ldquo;peak&rdquo;. We aim for it in everything we do.</h2>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { href: "/market", title: "Kilele Farms", text: "Kitui Galla mbuzi, cuts, combos and breeding stock.", cta: "Order produce", cls: "bg-farms", art: "goat" as const },
-              { href: "/gardens", title: "Kilele Gardens", text: "Our choma lounge and park & chill spot — opening soon. Get on the invite list.", cta: "Get an invite", cls: "bg-gardens", art: "lounge" as const },
-              { href: "/systems", title: "Kilele Systems", text: "Websites and business systems with M-Pesa. We built this site — get yours.", cta: "Get a website", cls: "bg-systems", art: "systems" as const },
+              { href: "/market", title: "Kilele Farms", text: "Kitui Galla mbuzi, cuts, combos and breeding stock.", cta: "Order produce", cls: "bg-farms", image: "/images/farm/buck2.webp", art: "goat" as const },
+              { href: "/chill-spot", title: "Kilele Chill Spot", text: "Our choma lounge and park & chill spot — opening soon. Get on the invite list.", cta: "Get an invite", cls: "bg-gardens", image: "", art: "lounge" as const },
+              { href: "/wines", title: "Kilele Wines", text: "Wines & spirits — coming soon.", cta: "Take a look", cls: "bg-[#4A2A5E]", image: "/images/wines/banner.webp", art: "drink" as const },
+              { href: "/digital-solutions", title: "Digital Solutions", text: "Websites, web apps, business systems and client portals. We built this site — get yours.", cta: "See our work", cls: "bg-systems", image: "/images/digital-solutions/dencast-global/desktop-and-mobile.webp", art: "systems" as const },
             ].map((d) => (
               <Link key={d.href} href={d.href} className={`group flex flex-col overflow-hidden rounded-card ${d.cls} ring-1 ring-white/10`}>
-                <Art kind={d.art} label="" className="aspect-[16/9]" rounded="rounded-none" />
+                {d.image ? (
+                  <Photo src={d.image} alt="" className="aspect-[16/10]" rounded="rounded-none" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" />
+                ) : (
+                  <Art kind={d.art} label="" className="aspect-[16/10]" rounded="rounded-none" />
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-2xl font-bold tracking-wide text-cream">{d.title}</h3>
                   <p className="mt-2 flex-1 text-cream/80">{d.text}</p>

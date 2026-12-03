@@ -16,7 +16,7 @@ export default function DrinksPage() {
       <div className="container max-w-2xl py-20 text-center">
         <h1 className="text-3xl font-bold">Drinks</h1>
         <p className="mt-3 text-muted">
-          Our drinks selection isn&apos;t available online yet. Choma combos come with soft drinks — and when Kilele Gardens opens, you&apos;ll find the full bar there.
+          Our drinks selection isn&apos;t available online yet. Choma combos come with soft drinks — and when Kilele Chill Spot opens, you&apos;ll find the full bar there.
         </p>
       </div>
     );

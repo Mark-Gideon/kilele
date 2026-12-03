@@ -3,7 +3,7 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { site } from "@/config/site";
 import { waGeneral } from "@/lib/whatsapp";
 
-export const metadata: Metadata = { title: "Contact Kilele Group", description: "WhatsApp, call or email Kilele Farms Market, Kilele Gardens or Kilele Systems." };
+export const metadata: Metadata = { title: "Contact Kilele Group", description: "WhatsApp, call or email Kilele Farms Market, Kilele Chill Spot, Kilele Wines or Kilele Digital Solutions." };
 
 export default function ContactPage() {
   return (
@@ -16,7 +16,7 @@ export default function ContactPage() {
           <div><dt className="text-sm font-semibold text-muted">Phone</dt><dd><a href={site.phoneHref} className="text-lg font-semibold">{site.phone}</a></dd></div>
           <div><dt className="text-sm font-semibold text-muted">Email</dt><dd><a href={`mailto:${site.email}`} className="text-lg font-semibold">{site.email}</a></dd></div>
           <div><dt className="text-sm font-semibold text-muted">Orders</dt><dd><a href={`mailto:${site.emails.market}`}>{site.emails.market}</a></dd></div>
-          <div><dt className="text-sm font-semibold text-muted">Websites & systems</dt><dd><a href={`mailto:${site.emails.systems}`}>{site.emails.systems}</a></dd></div>
+          <div><dt className="text-sm font-semibold text-muted">Digital Solutions</dt><dd><a href={`mailto:${site.emails.digital}`}>{site.emails.digital}</a></dd></div>
           <div><dt className="text-sm font-semibold text-muted">Hours</dt><dd>{site.hours}</dd></div>
         </dl>
       </div>

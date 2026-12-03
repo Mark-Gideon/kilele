@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Art } from "@/components/Art";
+import { ProductGallery } from "@/components/Media";
 import { TraceCard } from "@/components/TraceCard";
 import { BuyBox } from "@/components/BuyBox";
 import { ProductCard } from "@/components/ProductCard";
@@ -30,6 +31,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     name: p.name,
     description: p.description,
     brand: { "@type": "Brand", name: "Kilele Farms" },
+    image: p.images?.map((i) => `${site.url}${i}`),
     offers: { "@type": "Offer", priceCurrency: site.currency, price: p.price, availability: "https://schema.org/PreOrder" },
   };
 
@@ -42,7 +44,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="space-y-6">
-          <Art kind={p.art} label={`${p.name} (illustration; photo coming soon)`} className="aspect-square" />
+          {p.images?.length || p.video ? (
+            <ProductGallery name={p.name} images={p.images} video={p.video} />
+          ) : (
+            <Art kind={p.art} label={`${p.name} (illustration; photo coming soon)`} className="aspect-square" />
+          )}
           {p.category !== "extras" && <TraceCard />}
         </div>
 

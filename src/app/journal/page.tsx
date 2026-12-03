@@ -13,7 +13,7 @@ export default function JournalPage() {
   const posts = publishedPosts();
   return (
     <div className="container py-12">
-      <SectionHeading as="h1" eyebrow="Journal" title="Building Kilele, in the open" intro="Farm updates from Kitui, choma guides and notes from Kilele Systems." />
+      <SectionHeading as="h1" eyebrow="Journal" title="Building Kilele, in the open" intro="Farm updates from Kitui, choma guides and notes from Kilele Digital Solutions." />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => (
           <Link key={p.slug} href={`/journal/${p.slug}`} className="card group flex flex-col p-6">

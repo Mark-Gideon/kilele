@@ -58,3 +58,142 @@ export const portfolio = [
     href: "/market",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* DIGITAL SOLUTIONS — client case studies (screenshots in            */
+/* /public/images/digital-solutions/<client>/, names match the page). */
+/* ------------------------------------------------------------------ */
+
+export type Shot = { src: string; caption: string };
+
+export type ClientProject = {
+  id: string;
+  client: string;
+  url: string;
+  urlLabel: string;
+  sector: string;
+  category: string;
+  tags: string[];
+  summary: string;
+  built: string[];
+  shots: Shot[];
+  accent: string; // background tint for the section
+};
+
+const ds = (client: string, file: string) => `/images/digital-solutions/${client}/${file}.webp`;
+
+export const clientProjects: ClientProject[] = [
+  {
+    id: "dencast-global",
+    client: "Dencast Global",
+    url: "https://dencastglobal.co.ke",
+    urlLabel: "dencastglobal.co.ke",
+    sector: "Videography production & creative agency",
+    category: "Creative & media",
+    tags: ["Creative agency", "Video production", "Portfolio showcase"],
+    summary:
+      "A website for a videography production and creative agency, built to put their films and campaigns front and centre and turn visitors into project enquiries.",
+    built: [
+      "Cinematic homepage hero introducing the agency",
+      "Portfolio showcase with work grouped by category",
+      "Services pages for documentaries, live events, photography and more",
+      "About section telling the team's story",
+      "Fully responsive on desktop, tablet and mobile",
+    ],
+    shots: [
+      { src: ds("dencast-global", "homepage-hero"), caption: "Homepage hero" },
+      { src: ds("dencast-global", "portfolio-showcase"), caption: "Portfolio showcase" },
+      { src: ds("dencast-global", "services"), caption: "Services" },
+      { src: ds("dencast-global", "about"), caption: "About" },
+      { src: ds("dencast-global", "desktop-and-mobile"), caption: "Desktop and mobile" },
+    ],
+    accent: "from-[#1B2A6B] to-[#3A2A7A]",
+  },
+  {
+    id: "dennis-machio",
+    client: "Dennis Machio",
+    url: "https://dennismachio.com",
+    urlLabel: "dennismachio.com",
+    sector: "Personal portfolio for a content creator",
+    category: "Personal brand",
+    tags: ["Portfolio", "Content management", "Personal brand"],
+    summary:
+      "A personal portfolio for a storyteller and content producer — presenting his services, initiatives and work, and making it easy for brands to get in touch.",
+    built: [
+      "Bold homepage hero for a personal brand",
+      "Services section for content production and strategy",
+      "Initiatives showcase linking to related projects",
+      "Contact page built for collaboration requests",
+      "Fully responsive on desktop and mobile",
+    ],
+    shots: [
+      { src: ds("dennis-machio", "heropage"), caption: "Homepage hero" },
+      { src: ds("dennis-machio", "services"), caption: "Services" },
+      { src: ds("dennis-machio", "initiatives"), caption: "Initiatives" },
+      { src: ds("dennis-machio", "contact"), caption: "Contact" },
+      { src: ds("dennis-machio", "desktop-and-mobile"), caption: "Desktop and mobile" },
+    ],
+    accent: "from-[#3A0E14] to-[#6B1A22]",
+  },
+  {
+    id: "planted",
+    client: "plantED",
+    url: "https://planted.co.ke",
+    urlLabel: "planted.co.ke",
+    sector: "Agricultural scientists — avocado orchards",
+    category: "Agriculture",
+    tags: ["Agriculture", "Avocado orchards", "Projects & impact"],
+    summary:
+      "A website for a team of agricultural scientists who plan and plant avocado orchards — explaining their process from grafted seedling to first harvest and showing their projects and impact.",
+    built: [
+      "Homepage presenting the orchard planning service",
+      "\"From grafted seedling to first harvest\" process section",
+      "Impact figures and client testimonials",
+      "Recent projects gallery",
+      "Fully responsive on desktop and mobile",
+    ],
+    shots: [
+      { src: ds("planted", "planted-2"), caption: "Homepage" },
+      { src: ds("planted", "planted-3"), caption: "Seedling to harvest" },
+      { src: ds("planted", "planted-4"), caption: "Impact & testimonials" },
+      { src: ds("planted", "planted-5"), caption: "Recent projects" },
+      { src: ds("planted", "planted-1"), caption: "Desktop and mobile" },
+    ],
+    accent: "from-[#1F4D2A] to-[#2F6B3A]",
+  },
+  {
+    id: "timsales",
+    client: "Timsales Limited",
+    url: "https://timsaleslimited.netlify.app",
+    urlLabel: "timsaleslimited.netlify.app",
+    sector: "Corporate website — timber & wood products",
+    category: "Corporate & manufacturing",
+    tags: ["Corporate", "Timber & wood", "Product catalogue"],
+    summary:
+      "A corporate website for a timber and wood products manufacturer, presenting the company, its product range and where its materials are used.",
+    built: [
+      "Corporate homepage with a strong brand statement",
+      "Products section for plywood, fibreboards, chipboards and more",
+      "Applications section: construction, furniture, interiors and joinery",
+      "About page covering the company's history and experience",
+      "Fully responsive on desktop and mobile",
+    ],
+    shots: [
+      { src: ds("timsales", "homepage"), caption: "Homepage" },
+      { src: ds("timsales", "products"), caption: "Products" },
+      { src: ds("timsales", "applications"), caption: "Applications" },
+      { src: ds("timsales", "about"), caption: "About" },
+      { src: ds("timsales", "desktop-and-mobile"), caption: "Desktop and mobile" },
+    ],
+    accent: "from-[#2A3A12] to-[#4A5A1A]",
+  },
+];
+
+/** What Kilele Digital Solutions builds. */
+export const capabilities = [
+  { name: "Websites", text: "Fast, mobile-first sites that turn visitors into customers." },
+  { name: "Web applications", text: "Interactive tools and platforms that run in the browser." },
+  { name: "Business systems", text: "Bookings, inventory, records, payments (M-Pesa) and reports." },
+  { name: "Client portals", text: "Secure logins where your clients see orders, documents and progress." },
+  { name: "Custom software", text: "Solutions designed around how your organization actually works." },
+];

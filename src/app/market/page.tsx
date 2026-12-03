@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DropStrip } from "@/components/DropStrip";
+import { PriceList } from "@/components/PriceList";
+import { Photo } from "@/components/Media";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { byCategory, categories } from "@/data/products";
@@ -17,7 +19,8 @@ export default function MarketPage() {
   return (
     <>
       <section className="bg-primary py-14 text-cream">
-        <div className="container">
+        <div className="container grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div>
           <p className="eyebrow mb-3">Kilele Farms Market</p>
           <h1 className="max-w-3xl text-4xl font-bold text-cream md:text-5xl">Fresh Kitui Galla mbuzi, cut to order.</h1>
           <p className="mt-4 max-w-2xl text-lg text-cream/80">
@@ -29,10 +32,15 @@ export default function MarketPage() {
                 {c.name}
               </a>
             ))}
+            <a href="#price-list" className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-cream hover:bg-white/20">
+              Price list
+            </a>
             <Link href="/market/planner" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-primary-dark">
               Choma Planner
             </Link>
           </nav>
+          </div>
+          <Photo src="/images/market/choma2.webp" alt="Nyama choma on the grill" className="hidden aspect-[4/3] lg:block" priority sizes="40vw" />
         </div>
       </section>
       <DropStrip />
@@ -56,6 +64,10 @@ export default function MarketPage() {
             </section>
           );
         })}
+        <section id="price-list" className="scroll-mt-28">
+          <SectionHeading eyebrow="Butchery" title="Price list" intro="Today's cuts at a glance. Prices are per kg unless stated; final weight is confirmed after cutting." />
+          <PriceList />
+        </section>
       </div>
     </>
   );

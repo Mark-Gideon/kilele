@@ -10,9 +10,9 @@ import { waGeneral } from "@/lib/whatsapp";
 
 const nav = [
   { href: "/market", label: "Market" },
-  { href: "/market/planner", label: "Choma Planner" },
-  { href: "/gardens", label: "Gardens" },
-  { href: "/systems", label: "Systems" },
+  { href: "/chill-spot", label: "Chill Spot" },
+  { href: "/wines", label: "Kilele Wines" },
+  { href: "/digital-solutions", label: "Digital Solutions" },
   { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
 ];
@@ -21,7 +21,7 @@ export function Header() {
   const pathname = usePathname();
   const { count, setOpen } = useCart();
   const [menu, setMenu] = useState(false);
-  const links = features.drinksEnabled ? [...nav.slice(0, 2), { href: "/drinks", label: "Drinks 18+" }, ...nav.slice(2)] : nav;
+  const links = features.drinksEnabled ? [...nav.slice(0, 1), { href: "/drinks", label: "Drinks 18+" }, ...nav.slice(1)] : nav;
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-cream/95 backdrop-blur">
@@ -38,14 +38,14 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           {links.map((l) => {
-            const active = pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href) && !(l.href === "/market" && pathname.startsWith("/market/planner")));
+            const active = pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href));
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:bg-primary/5 ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition hover:bg-primary/5 ${
                   active ? "text-primary" : "text-ink/80"
                 }`}
                 aria-current={active ? "page" : undefined}
@@ -57,7 +57,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={waGeneral()} target="_blank" rel="noopener noreferrer" className="btn-primary hidden sm:inline-flex">
+          <a href={waGeneral()} target="_blank" rel="noopener noreferrer" className="btn-primary hidden whitespace-nowrap sm:inline-flex">
             Order on WhatsApp
           </a>
           <button
@@ -79,7 +79,7 @@ export function Header() {
           </button>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary/5 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary/5 xl:hidden"
             aria-expanded={menu}
             aria-controls="mobile-menu"
             aria-label="Menu"
@@ -93,7 +93,7 @@ export function Header() {
       </div>
 
       {menu && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-black/5 bg-cream lg:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-black/5 bg-cream xl:hidden">
           <ul className="container flex flex-col py-2">
             {links.map((l) => (
               <li key={l.href}>

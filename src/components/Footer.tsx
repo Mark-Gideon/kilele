@@ -18,8 +18,9 @@ const cols = [
     title: "Kilele Group",
     links: [
       { href: "/about", label: "About Kilele" },
-      { href: "/gardens", label: "Kilele Gardens" },
-      { href: "/systems", label: "Kilele Systems" },
+      { href: "/chill-spot", label: "Kilele Chill Spot" },
+      { href: "/wines", label: "Kilele Wines" },
+      { href: "/digital-solutions", label: "Digital Solutions" },
       { href: "/journal", label: "Journal" },
       { href: "/club", label: "Mbuzi Club" },
       { href: "/contact", label: "Contact" },

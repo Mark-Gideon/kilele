@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Kilele Group — Kitui Galla Mbuzi, Gardens & Systems", template: "%s · Kilele Group" },
+  title: { default: "Kilele Group — Kitui Galla Mbuzi, Chill Spot, Wines & Digital Solutions", template: "%s · Kilele Group" },
   description: site.description,
   openGraph: { siteName: site.name, locale: "en_KE", type: "website" },
 };
